@@ -174,28 +174,26 @@ https://hub.docker.com/repository/docker/variscite/varsomam33-yocto
 	```
 	MACHINE=[platform name] bitbake [image name]
 	```
-	The list of available platforms name (machines) is described in the top of document [Machines
+	The list of available platform names (machines) is described in the top of document [Machines
 	Description].
 
 	Image name is a set of recipes that provides the target's firmware image with a specific set of
-	tools.
-	There are a lot of images that come with the Yocto Project and with additional layers.
+	tools. There are a lot of images that come with the Yocto Project and with additional layers.
 	Here we will describe a few:
 	
-	- **core-image-minimal**: The minimal recipe provides an image with the least number of packages to
-	be a bootable image for a given platform (MACHINE) from a stock Yocto Project distribution. It
-	is not necessarily the smallest image that can be created, as many size reductions can be made
-	with kernel changes, etc. When first starting a project, this is the fastest complete build, and
-	it is also a good place to start to create a custom image.
+	- **core-image-minimal**: The minimal recipe provides an image with the least number of packages
+	to be a bootable image for a given platform (MACHINE) from a stock Yocto Project distribution.
+	It is not necessarily the smallest image that can be created, as many size reductions can be
+	made with kernel changes, etc. When first starting a project, this is the fastest complete
+	build, and it is also a good place to start to create a custom image.
 	- **tisdk-rootfs-image**: This is the complete filesystem image, that contains standard Linux
 	commands and features. This also contains the TI component libraries, binaries and out of box
 	examples.
 
 ### Create a bootable SD-Card
-The results of building have a wic file. It is an image of bootable SD-Card.
-Insert 4G+ SD-Card into your host OS and umount its partitions if they are automounted.
-Copy the wic file with the name of built image to the device file of SD-Card using following command
-as example in the host OS (not docker):
+The results of building have a wic file. It is an image of bootable SD-Card. Insert 4G+ SD-Card into
+your host OS and umount its partitions if they are automounted. Copy the wic file with the name of
+built image to the device file of SD-Card using following command as example in the host OS:
 ```
 $cd ~/DockerDisk/tisdk/build/arago-tmp-external-linaro-toolchain/deploy/images/varsomam33c
 $ cp core-image-minimal-varsomam33c.wic /dev/mmcblk0
